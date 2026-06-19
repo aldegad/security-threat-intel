@@ -128,11 +128,16 @@ Infostealer 및 credential theft 위협에 대한 지식 베이스. 보안 도�
 - **보고서 우선**: 사용자가 판단할 수 있는 상세 보고서 제공
 - **전문 도구 연계**: Malwarebytes, ClamAV 등 검증된 도구로 후속 처리 안내
 
-## infostealer-check v2 탐지 모듈
+## infostealer-check v2 탐지 모듈 (외부 프로젝트 참조)
+
+> 주의: 아래 모듈/시그니처/실행 경로는 **이 skill repo 가 아니라** 별도 프로젝트
+> [`infostealer-check`](https://github.com/aldegad/infostealer-check) 의 구조다.
+> 이 repo 는 지식 베이스(`SKILL.md`)만 배포하며 실행 가능한 탐지 코드는 포함하지 않는다.
+> 보안 도구를 리뷰할 때 "이런 모듈형 탐지 구조가 권장된다"는 참조 레이아웃으로 사용한다.
 
 모듈형 탐지 프레임워크. 각 모듈은 MITRE ATT&CK 기법에 1:1 매핑.
 
-### 실행 방법
+### 실행 방법 (infostealer-check 프로젝트 기준)
 ```bash
 # 전체 스캔
 bash core/runner.sh
@@ -144,7 +149,7 @@ bash core/runner.sh --module T1555.003
 bash core/runner.sh --format json
 ```
 
-### 현재 모듈 (Phase 0)
+### 모듈 레이아웃 (Phase 0)
 | 모듈 | 기법 | 파일 |
 |------|------|------|
 | 브라우저 크레덴셜 | T1555.003 | `modules/credential-access/T1555.003-browser-creds.sh` |
@@ -154,14 +159,14 @@ bash core/runner.sh --format json
 | LaunchAgent 지속성 | T1543.001 | `modules/persistence/T1543.001-launch-agent.sh` |
 | C2 채널 | T1041 | `modules/exfiltration/T1041-c2-channel.sh` |
 
-### IOC 시그니처
+### IOC 시그니처 (infostealer-check 프로젝트 기준)
 | 파일 | 내용 |
 |------|------|
-| `signatures/process-names.json` | 12개 패밀리 프로세스명 (28개 IOC) |
+| `signatures/process-names.json` | 패밀리 프로세스명 IOC |
 | `signatures/network-iocs.json` | 웹훅, DDR, DoH, 의심 포트 |
 | `signatures/file-paths.json` | 브라우저/지갑/크레덴셜/메신저 경로 |
 
-### 모듈 작성 규칙
+### 모듈 작성 규칙 (infostealer-check 프로젝트 기준)
 새 탐지 모듈은 `core/module-template.sh`를 복사하여 작성:
 - `MODULE_ID`, `MODULE_TECHNIQUE`, `MODULE_DESCRIPTION` 필수
 - `core/output.sh` 소스 → `emit_finding()`, `emit_clean()`, `emit_info()` 사용

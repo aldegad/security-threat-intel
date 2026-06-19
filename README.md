@@ -6,8 +6,8 @@ A knowledge-base skill for AI code review agents. Gives your agent deep understa
 
 A `SKILL.md` file that you drop into your AI agent's skill directory. It contains:
 
-- **MITRE ATT&CK mapping** for infostealer-related techniques (25+ techniques across 6 tactics)
-- **Infostealer family profiles** (12 families: Atomic Stealer, RedLine, Lumma, Vidar, etc.)
+- **MITRE ATT&CK mapping** for infostealer-related techniques (24 techniques across 6 tactics)
+- **Infostealer family profiles** (13 families: Atomic Stealer, RedLine, Lumma, Vidar, etc.)
 - **Detection checklist** (P0-P3 priority levels for evaluating security tools)
 - **Security tool review guidelines** (what to check when reviewing detection scripts)
 - **CLI scanner references** (Semgrep, Trivy, YARA, Sigma rules)
@@ -62,7 +62,7 @@ Include the contents of `SKILL.md` in your agent's system prompt or knowledge ba
 
 **macOS:** Atomic Stealer, Poseidon, Banshee, Cuckoo, MetaStealer
 
-**Windows:** RedLine, Raccoon v2, Vidar, Lumma, StealC, Rhadamanthys, ACR Stealer
+**Windows:** RedLine, Raccoon v2, Vidar, Lumma, StealC, Rhadamanthys, ACR Stealer, Amatera Stealer
 
 ## Related Projects
 
